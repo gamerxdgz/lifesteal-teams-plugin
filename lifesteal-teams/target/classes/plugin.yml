@@ -1,0 +1,30 @@
+name: LifeStealTeams
+version: '1.0.0'
+main: com.lifesteal.teams.LifeStealTeams
+author: YourName
+description: Team system for the LifeSteal SMP - invites, team chat, team home, and a PvP toggle menu.
+
+commands:
+  team:
+    description: Manage your team
+    usage: |
+      /team create <name>
+      /team invite <player>
+      /team accept
+      /team deny
+      /team leave
+      /team kick <player>
+      /team disband
+      /team home
+      /team sethome
+      /team chat <message>
+      /team gui
+    aliases: [teams, party]
+  teamec:
+    description: Open your shared team ender chest
+    permission: lifesteal.team.use
+
+permissions:
+  lifesteal.team.use:
+    description: Allows using team commands
+    default: true

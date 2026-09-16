@@ -1,0 +1,10 @@
+com/lifesteal/teams/TeamManager.class
+com/lifesteal/teams/TeamCommand.class
+com/lifesteal/teams/TeamGUI.class
+com/lifesteal/teams/TeamManager$Invite.class
+com/lifesteal/teams/TeamListener.class
+com/lifesteal/teams/Team.class
+com/lifesteal/teams/TeamStorageHolder.class
+com/lifesteal/teams/LifeStealTeams.class
+com/lifesteal/teams/TeamGUI$MenuHolder.class
+com/lifesteal/teams/TeamGUI$MenuType.class

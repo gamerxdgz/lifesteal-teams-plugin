@@ -1,0 +1,37 @@
+# LifeStealTeams configuration
+
+# Maximum members allowed per team (including the owner)
+max-team-size: 6
+
+# How long, in seconds, a team invite stays valid before expiring
+invite-expiry-seconds: 60
+
+# Should PvP be disabled between team members by default when a team is created?
+pvp-disabled-by-default: true
+
+messages:
+  team-created: '&aTeam &e{team} &acreated!'
+  already-in-team: '&cYou are already in a team.'
+  not-in-team: '&cYou are not in a team.'
+  invite-sent: '&aInvite sent to &e{player}&a.'
+  invite-received: '&e{player} &ainvited you to join team &e{team}&a. Type &e/team accept &aor &e/team deny&a.'
+  invite-expired: '&cThat invite has expired.'
+  no-pending-invite: '&cYou have no pending invite.'
+  joined-team: '&aYou joined team &e{team}&a!'
+  player-joined-broadcast: '&e{player} &ajoined the team!'
+  left-team: '&aYou left the team.'
+  player-left-broadcast: '&e{player} &ahas left the team.'
+  kicked-from-team: '&cYou were kicked from your team.'
+  player-kicked-broadcast: '&e{player} &awas kicked from the team.'
+  team-disbanded: '&cThe team has been disbanded.'
+  team-full: '&cThat team is full.'
+  not-team-owner: '&cOnly the team owner can do that.'
+  player-not-found: '&cCould not find that player.'
+  cannot-invite-self: '&cYou can''t invite yourself.'
+  player-already-in-team: '&cThat player is already in a team.'
+  home-set: '&aTeam home set.'
+  home-not-set: '&cYour team hasn''t set a home yet.'
+  teleporting-home: '&aTeleporting to team home...'
+  pvp-enabled: '&cTeam PvP is now &lON&r&c.'
+  pvp-disabled: '&aTeam PvP is now &lOFF&r&a.'
+  invalid-member-limit: '&cThat member limit is invalid.'
