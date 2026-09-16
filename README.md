@@ -1,66 +1,88 @@
 # LifeStealTeams
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-![Minecraft](https://img.shields.io/badge/Minecraft-26.2-62B47A)
-![Paper](https://img.shields.io/badge/Paper-26.2-ED7D31)
-![Java](https://img.shields.io/badge/Java-21-ED8B00)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-A lightweight and modern team system designed for LifeSteal Minecraft servers.
+> A lightweight, modern team system for Paper Minecraft servers.
 
-LifeStealTeams adds team management, shared team storage, team homes, team chat, team PvP controls, team settings, and a fully interactive team GUI.
+Originally created for **GamerXD_GZ SMP**, LifeStealTeams started as a custom plugin built specifically for my own server. It has since grown into a general-purpose team system that can be used on **LifeSteal, SMP, Survival, PvP, Factions, and other team-based Minecraft servers**.
+
+---
 
 ## Features
 
-* Team creation and management
-* Team invitations
-* Accept and deny team invitations
-* Team member limits
+### Teams
+
+* Create and manage teams
+* Invite players to your team
+* Accept or deny invitations
+* Kick team members
+* Leave or disband teams
+* Configurable team limits
 * Per-team member limits
-* Shared 54-slot Team Ender Chest
-* Persistent team storage
-* Team-specific storage
-* Team homes
-* Team chat
-* Team PvP toggle
-* Interactive team GUI
-* Team information menu
-* Team member management
+
+### Team Management
+
+* Clean `/team gui` interface
+* Team information
+* Team member list
 * Team settings
-* Owner-only settings
-* Automatic owner transfer when applicable
-* YAML-based persistence
-* Lightweight implementation
-* No external database required
-* No unnecessary dependencies
+* Team PvP toggle
+* Team home
+* Team chat
+
+### Shared Storage
+
+* `/teamec` shared Team Ender Chest
+* 54 storage slots
+* Unique storage for every team
+* Shared between all team members
+* Persistent across restarts
+* YAML-based storage
+
+### Reliability
+
+* Lightweight
+* No database required
+* No external dependencies
+* Persistent team data
+* Safe inventory handling
+* Server-side team limit enforcement
+* Designed with edge cases and data safety in mind
+
+---
 
 ## Commands
 
-### Team
+### Main Command
 
 ```text
 /team
-/team help
-/team create <name>
-/team invite <player>
-/team accept
-/team deny
-/team leave
-/team kick <player>
-/team disband
-/team home
-/team sethome
-/team chat <message>
-/team gui
 ```
 
-### Aliases
+Aliases:
 
 ```text
 /teams
 /party
 ```
 
-### Team Ender Chest
+### Team Commands
+
+| Command                 | Description                  |
+| ----------------------- | ---------------------------- |
+| `/team create <name>`   | Create a team                |
+| `/team invite <player>` | Invite a player              |
+| `/team accept`          | Accept a team invitation     |
+| `/team deny`            | Deny a team invitation       |
+| `/team leave`           | Leave your team              |
+| `/team kick <player>`   | Kick a team member           |
+| `/team disband`         | Disband your team            |
+| `/team home`            | Teleport to the team home    |
+| `/team sethome`         | Set the team home            |
+| `/team chat <message>`  | Send a team chat message     |
+| `/team gui`             | Open the team management GUI |
+
+### Shared Team Storage
 
 ```text
 /teamec
@@ -68,152 +90,155 @@ LifeStealTeams adds team management, shared team storage, team homes, team chat,
 
 Opens your team's shared 54-slot storage.
 
-Every member of the same team accesses the same storage.
-
-## Team Ender Chest
-
-LifeStealTeams provides a shared 54-slot storage system for every team.
-
-### Storage features
-
-* 54 inventory slots
-* Shared between team members
-* Separate storage for every team
-* Persistent across server restarts
-* Persistent across player disconnects
-* Team-specific access
-* Stored alongside team data
-* No database required
-
-Items stored by one team member can be accessed by other members of the same team.
-
-Players who are not members of the team cannot access its storage.
-
-## Team Settings
-
-Team owners can manage settings through the Team Settings section of the team menu.
-
-### Team Member Limit
-
-Each team can have its own member limit.
-
-The per-team limit:
-
-* Cannot exceed the server-wide maximum
-* Cannot be lower than the current number of team members
-* Is enforced server-side
-* Applies to team joining
-* Works with existing teams
-
-The global maximum is configured in:
-
-```text
-plugins/LifeStealTeams/config.yml
-```
-
-Example:
-
-```yaml
-max-team-size: 6
-```
-
-If a team does not have a saved individual limit, it uses the configured global maximum.
+---
 
 ## Team GUI
 
-Open the team menu with:
+Open the team management interface with:
 
 ```text
 /team gui
 ```
 
-The GUI provides access to team features including:
+The GUI provides access to:
 
-* Team Information
-* Team Members
-* Team PvP
-* Team Home
-* Team Ender Chest
-* Team Settings
+```text
+Team Information
+Team Members
+Team PvP
+Team Home
+Team Ender Chest
+Team Settings
+```
 
-The menu is designed to keep team management simple without requiring every action to be performed through commands.
+The interface includes navigation controls, permission checks, and protected GUI elements to prevent accidental item movement or theft.
 
-Team owners receive access to owner-only settings while regular members receive appropriate member-level options.
+---
+
+## Team Ender Chest
+
+Every team receives its own shared 54-slot inventory.
+
+```text
+/teamec
+```
+
+All members of the same team access the same storage.
+
+Storage is:
+
+* Team-specific
+* Shared between members
+* Persistent across restarts
+* Persistent across disconnects
+* Stored with the team's data
+* Removed when the team is permanently disbanded
+
+The inventory is handled server-side to help prevent common inventory duplication and interaction issues.
+
+---
+
+## Team Settings
+
+Team owners can configure their team's maximum member count through the Team GUI.
+
+The global maximum is configured in:
+
+```yaml
+max-team-size: 6
+```
+
+Individual teams can use a smaller limit, but never exceed the global maximum.
+
+A team's limit also cannot be lowered below its current member count.
+
+Older teams without a stored limit automatically use the current global maximum.
+
+---
 
 ## Team PvP
 
-Team PvP can be controlled through the team menu.
+Team PvP can be enabled or disabled from the Team GUI.
 
-When team PvP is disabled, members of the same team cannot damage each other.
-
-Projectile-based attacks are also handled by the team PvP system.
-
-The default setting can be configured in:
+Default behavior:
 
 ```yaml
 pvp-disabled-by-default: true
 ```
 
+When disabled, members of the same team cannot damage each other.
+
+---
+
 ## Team Homes
 
-Team owners can set the team's home:
+Set your team's shared home:
 
 ```text
 /team sethome
 ```
 
-Members can teleport to the team home with:
+Teleport to it:
 
 ```text
 /team home
 ```
 
-If no team home has been configured, the plugin informs the player instead of attempting an invalid teleport.
+The team can have one shared home location.
+
+---
 
 ## Team Chat
 
-Send a message to your team with:
+Send messages privately to your team:
 
 ```text
 /team chat <message>
 ```
 
-Example:
+Short alias:
 
 ```text
-/team chat meet at spawn
+/team c <message>
 ```
 
-Team chat messages are only sent to members of that team.
+Only members of your team receive team chat messages.
+
+---
 
 ## Configuration
 
-The configuration file is located at:
+LifeStealTeams automatically creates its configuration file at:
 
 ```text
 plugins/LifeStealTeams/config.yml
 ```
 
-Example configuration:
+Example:
 
 ```yaml
-# LifeStealTeams configuration
-
-# Maximum members allowed per team (including the owner)
+# Maximum members allowed per team
 max-team-size: 6
 
-# How long, in seconds, a team invite stays valid before expiring
+# How long team invitations remain valid
 invite-expiry-seconds: 60
 
-# Should PvP be disabled between team members by default?
+# Team PvP starts disabled
 pvp-disabled-by-default: true
+
+messages:
+  team-created: '&aTeam &e{team} &acreated!'
+  already-in-team: '&cYou are already in a team.'
+  not-in-team: '&cYou are not in a team.'
+  invite-sent: '&aInvite sent to &e{player}&a.'
+  invite-received: '&e{player} &ainvited you to join team &e{team}&a.'
 ```
 
-Messages can also be customized through the `messages` section of the configuration.
+---
 
 ## Permissions
 
-### Main Permission
+Main permission:
 
 ```text
 lifesteal.team.use
@@ -225,167 +250,215 @@ Default:
 true
 ```
 
-This permission controls access to the main team system.
+---
 
-Additional permissions may be added in future versions.
+## Data and Storage
 
-## Data Storage
+LifeStealTeams uses lightweight YAML storage instead of an external database.
 
-LifeStealTeams stores persistent data in:
+Team data:
 
 ```text
 plugins/LifeStealTeams/teams.yml
 ```
 
-Team data includes information such as:
+This includes persistent team information such as:
 
 * Team names
 * Team owners
 * Team members
+* Team limits
 * Team homes
 * Team PvP settings
-* Team member limits
 * Shared team storage
 
-### Backups
+No MySQL, SQLite, MongoDB, or other database is required.
 
-Always create a backup of your server before updating plugins or modifying persistent plugin data.
+---
 
 ## Installation
 
-1. Download the latest release.
-2. Stop your Minecraft server.
-3. Place the JAR inside the server's `plugins` folder.
-4. Start the server.
-5. Check the console for any errors.
-6. Use `/team help` in-game to view the available commands.
+### 1. Download
 
-Do not place multiple copies of LifeStealTeams in the `plugins` folder.
+Download the latest release from the repository's **Releases** section.
+
+### 2. Install
+
+Place the plugin JAR inside:
+
+```text
+plugins/
+```
+
+### 3. Start
+
+Start or restart your Paper server.
+
+### 4. Configure
+
+Edit:
+
+```text
+plugins/LifeStealTeams/config.yml
+```
+
+### 5. Use
+
+Open the team system with:
+
+```text
+/team gui
+```
+
+---
 
 ## Releases
 
-Official plugin releases are available in the repository's **Releases** section.
+Official releases are published through the repository's **GitHub Releases**.
 
-**[View GitHub Releases](../../releases)**
+**[View Releases](../../releases)**
 
-> The `main` branch may contain development changes that have not been officially released. For a stable version, use the latest release.
+> For the most stable experience, use the latest official release rather than an unreleased development build.
+
+---
 
 ## Requirements
 
-* Minecraft 26.2
-* Paper 26.2
-* Java 21 or newer
+* Paper
+* Java 21+
+* Compatible Minecraft/Paper version
 
-No external database is required.
+### Tested Environment
 
-## Compatibility
+The plugin is developed and tested with modern Paper versions.
 
-### Tested
+Compatibility may vary between Minecraft versions because the Paper API can change between releases.
 
-* **Minecraft:** 26.2
-* **Paper:** 26.2
-* **Java:** 21
-
-> **26.2 is currently the only Minecraft/Paper version tested for this plugin.**
-
-Other Minecraft, Paper, Spigot, or Bukkit versions may work, but they are **not officially tested or guaranteed to be compatible**.
+---
 
 ## Dependencies
 
-LifeStealTeams does not require an external database or additional plugin dependencies for its core functionality.
+LifeStealTeams does not require external plugins or databases.
+
+It does not require:
+
+* MySQL
+* SQLite
+* Redis
+* PlaceholderAPI
+* Vault
+* Other team plugins
+
+It is designed to work as a standalone team system.
+
+---
 
 ## Performance
 
-LifeStealTeams is designed to remain lightweight.
+LifeStealTeams is designed to stay lightweight and server-friendly.
 
 The plugin uses:
 
-* In-memory team state
+* In-memory team management
 * YAML persistence
-* Event-driven functionality
+* Event-driven handling
 * No unnecessary repeating tasks
 * No external database
-* No heavy background processing
+* No per-player background loops
+
+The goal is to provide useful team functionality without adding unnecessary server overhead.
+
+---
 
 ## Project Structure
 
-The main plugin package is:
-
 ```text
-com.lifesteal.teams
+LifeStealTeams/
+├── src/
+│   └── main/
+│       ├── java/
+│       │   └── com/
+│       │       └── lifesteal/
+│       │           └── teams/
+│       │               ├── LifeStealTeams.java
+│       │               ├── Team.java
+│       │               ├── TeamCommand.java
+│       │               ├── TeamGUI.java
+│       │               ├── TeamListener.java
+│       │               ├── TeamManager.java
+│       │               └── TeamStorageHolder.java
+│       │
+│       └── resources/
+│           ├── config.yml
+│           └── plugin.yml
+│
+└── pom.xml
 ```
 
-Main components include:
-
-```text
-LifeStealTeams
-Team
-TeamManager
-TeamCommand
-TeamGUI
-TeamListener
-TeamStorageHolder
-```
+---
 
 ## Building From Source
 
-Clone the repository and enter the project directory:
+Clone the repository:
 
 ```bash
 git clone <repository-url>
 cd lifesteal-teams
 ```
 
-Build the plugin with Maven:
+Build with Maven:
 
 ```bash
 mvn clean package
 ```
 
-The compiled JAR will be generated inside:
+The compiled JAR will be generated at:
 
 ```text
-target/
+target/lifesteal-teams-1.0.0.jar
 ```
 
-The default artifact is:
-
-```text
-lifesteal-teams-1.0.0.jar
-```
+---
 
 ## Development
 
-LifeStealTeams is currently developed and tested primarily around Minecraft/Paper 26.2.
+LifeStealTeams is built using:
 
-When making changes, it is recommended to:
+* Java
+* Maven
+* Paper API
+* YAML
 
-1. Build the plugin with Maven.
-2. Test on a backup/test server.
-3. Verify existing team functionality.
-4. Test team storage persistence.
-5. Test GUI interactions.
-6. Test team limits.
-7. Check the server console for errors.
+The project is structured to remain easy to maintain, modify, and extend.
+
+---
 
 ## License
 
-LifeStealTeams is licensed under the **MIT License**.
+LifeStealTeams is released under the MIT License.
 
-Copyright © 2026 GamerXD_GZ.
+See the [`LICENSE`](LICENSE) file for the complete license.
 
-See [`LICENSE`](LICENSE) for the complete license text.
-
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+---
 
 ## Disclaimer
 
-LifeStealTeams is provided **"as is"**, without warranty of any kind.
+LifeStealTeams is an independent community project.
 
-Always test new releases on a backup or development server before using them on a production server.
+It is not affiliated with or endorsed by Mojang Studios, Microsoft, or PaperMC.
+
+---
 
 ## Credits
 
+Originally created for **GamerXD_GZ SMP**.
+
 Developed by **GamerXD_GZ**.
 
-Built for LifeSteal Minecraft servers.
+---
+
+<div align="center">
+
+**LifeStealTeams**
+
+</div>
