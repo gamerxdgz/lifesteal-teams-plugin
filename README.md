@@ -75,7 +75,7 @@ Aliases:
 | `/team accept`          | Accept a team invitation     |
 | `/team deny`            | Deny a team invitation       |
 | `/team leave`           | Leave your team              |
-| `/team kick <player>`   | Kick a team member           |
+| `/team kick <player>`   | Kick a team member           |\n| `/team setlimit <size>` | Set your team size limit     |\n| `/team pvp`             | Toggle team PvP              |\n| `/team info`            | View team information        |
 | `/team disband`         | Disband your team            |
 | `/team home`            | Teleport to the team home    |
 | `/team sethome`         | Set the team home            |
