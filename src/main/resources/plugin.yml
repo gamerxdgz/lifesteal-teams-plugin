@@ -1,0 +1,20 @@
+name: LifeStealTeams
+version: 1.0.0
+main: com.lifesteal.teams.LifeStealTeams
+api-version: '26.2'
+author: GamerXD_GZ
+description: A lightweight team system with GUI and shared team storage.
+commands:
+  team:
+    description: Main team command.
+    usage: /team
+    aliases: [teams, party]
+    permission: lifesteal.team.use
+  teamec:
+    description: Open your team's shared storage.
+    usage: /teamec
+    permission: lifesteal.team.use
+permissions:
+  lifesteal.team.use:
+    description: Access the team system.
+    default: true
