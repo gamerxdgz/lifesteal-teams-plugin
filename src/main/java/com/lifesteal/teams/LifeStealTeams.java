@@ -76,8 +76,7 @@ public final class LifeStealTeams extends JavaPlugin implements Listener {
                 t.maxSize = Math.max(t.members.size(), Math.min(maxSize(), s.getInt("max-size", maxSize())));
                 t.pvp = s.getBoolean("pvp", !getConfig().getBoolean("pvp-disabled-by-default", true));
                 t.home = readLocation(s.getConfigurationSection("home"));
-                t.storage = s.getConfigurationSection("storage") == null ? new ItemStack[54] : s.getConfigurationSection("storage").getValues(false).values().stream().toArray(ItemStack[]::new);
-                // Storage is loaded by indexed slots below to preserve empty positions.
+                // Load storage by indexed slots to preserve empty positions.
                 t.storage = new ItemStack[54];
                 ConfigurationSection inv = s.getConfigurationSection("storage");
                 if (inv != null) for (String slot : inv.getKeys(false)) {
@@ -209,7 +208,7 @@ public final class LifeStealTeams extends JavaPlugin implements Listener {
             broadcast(t, "&b[Team] &f" + p.getName() + ": &7" + String.join(" ", Arrays.copyOfRange(args, 1, args.length))); return true;
         }
         if (sub.equals("gui")) { if (sender instanceof Player p) openGui(p); else msg(sender, "&cPlayers only."); return true; }
-        if (sub.equals("pvp")) {
+        if (sub.equals("setlimit")) {\n            if (!(sender instanceof Player p) || args.length != 2) { msg(sender, "&cUsage: /team setlimit <size>"); return true; }\n            Team t = teamOf(p.getUniqueId());\n            if (t == null || !t.owner.equals(p.getUniqueId())) { msg(p, "&cOnly the owner can change the team limit."); return true; }\n            int limit; try { limit = Integer.parseInt(args[1]); } catch (NumberFormatException ex) { msg(p, "&cEnter a whole number."); return true; }\n            if (limit < t.members.size() || limit > maxSize()) { msg(p, "&cLimit must be between " + t.members.size() + " and " + maxSize() + "."); return true; }\n            t.maxSize = limit; saveTeams(); msg(p, "&aTeam limit set to &e" + limit + "&a."); return true;\n        }\n        if (sub.equals("pvp")) {
             if (!(sender instanceof Player p)) return true;
             Team t = teamOf(p.getUniqueId()); if (t == null || !t.owner.equals(p.getUniqueId())) { msg(p, "&cOnly the owner can change team PvP."); return true; }
             t.pvp = !t.pvp; saveTeams(); broadcast(t, "&eTeam PvP is now " + (t.pvp ? "&aenabled" : "&cdisabled") + "&e."); return true;
@@ -225,7 +224,7 @@ public final class LifeStealTeams extends JavaPlugin implements Listener {
     private void help(CommandSender s) {
         msg(s, "&b/team create <name> &7| &binvite <player> &7| &baccept/deny");
         msg(s, "&b/team leave/kick <player>/disband &7| &bhome/sethome");
-        msg(s, "&b/team chat <message> &7| &bpvp &7| &binfo &7| &bgui &7| &bteamec");
+        msg(s, "&b/team chat <message> &7| &bpvp &7| &bsetlimit <size> &7| &binfo &7| &bgui &7| &bteamec");
     }
     private void broadcast(Team t, String text) {
         for (UUID id : t.members) { Player p = Bukkit.getPlayer(id); if (p != null) msg(p, text); }
