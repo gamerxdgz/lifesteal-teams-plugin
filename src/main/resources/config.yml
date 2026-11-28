@@ -1,0 +1,11 @@
+max-team-size: 6
+invite-expiry-seconds: 60
+pvp-disabled-by-default: true
+teleport-delay-seconds: 0
+messages:
+  prefix: '&8[&bTeams&8] '
+  team-created: '&aTeam &e{team} &acreated!'
+  already-in-team: '&cYou are already in a team.'
+  not-in-team: '&cYou are not in a team.'
+  invite-sent: '&aInvite sent to &e{player}&a.'
+  invite-received: '&e{player} &ainvited you to join team &e{team}&a. Use /team accept.'
