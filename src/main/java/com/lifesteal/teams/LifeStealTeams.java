@@ -208,7 +208,15 @@ public final class LifeStealTeams extends JavaPlugin implements Listener {
             broadcast(t, "&b[Team] &f" + p.getName() + ": &7" + String.join(" ", Arrays.copyOfRange(args, 1, args.length))); return true;
         }
         if (sub.equals("gui")) { if (sender instanceof Player p) openGui(p); else msg(sender, "&cPlayers only."); return true; }
-        if (sub.equals("setlimit")) {\n            if (!(sender instanceof Player p) || args.length != 2) { msg(sender, "&cUsage: /team setlimit <size>"); return true; }\n            Team t = teamOf(p.getUniqueId());\n            if (t == null || !t.owner.equals(p.getUniqueId())) { msg(p, "&cOnly the owner can change the team limit."); return true; }\n            int limit; try { limit = Integer.parseInt(args[1]); } catch (NumberFormatException ex) { msg(p, "&cEnter a whole number."); return true; }\n            if (limit < t.members.size() || limit > maxSize()) { msg(p, "&cLimit must be between " + t.members.size() + " and " + maxSize() + "."); return true; }\n            t.maxSize = limit; saveTeams(); msg(p, "&aTeam limit set to &e" + limit + "&a."); return true;\n        }\n        if (sub.equals("pvp")) {
+        if (sub.equals("setlimit")) {
+            if (!(sender instanceof Player p) || args.length != 2) { msg(sender, "&cUsage: /team setlimit <size>"); return true; }
+            Team t = teamOf(p.getUniqueId());
+            if (t == null || !t.owner.equals(p.getUniqueId())) { msg(p, "&cOnly the owner can change the team limit."); return true; }
+            int limit; try { limit = Integer.parseInt(args[1]); } catch (NumberFormatException ex) { msg(p, "&cEnter a whole number."); return true; }
+            if (limit < t.members.size() || limit > maxSize()) { msg(p, "&cLimit must be between " + t.members.size() + " and " + maxSize() + "."); return true; }
+            t.maxSize = limit; saveTeams(); msg(p, "&aTeam limit set to &e" + limit + "&a."); return true;
+        }
+        if (sub.equals("pvp")) {
             if (!(sender instanceof Player p)) return true;
             Team t = teamOf(p.getUniqueId()); if (t == null || !t.owner.equals(p.getUniqueId())) { msg(p, "&cOnly the owner can change team PvP."); return true; }
             t.pvp = !t.pvp; saveTeams(); broadcast(t, "&eTeam PvP is now " + (t.pvp ? "&aenabled" : "&cdisabled") + "&e."); return true;
